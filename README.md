@@ -115,12 +115,24 @@ Fetch isolated analytics for a short link.
 
 ---
 
+## Observability and Rate Limiting
+
+| Endpoint | Description |
+| :--- | :--- |
+| `GET /actuator/health` | Overall status, including PostgreSQL and Redis |
+| `GET /actuator/metrics` | Metric names; `GET /actuator/metrics/{name}` shows one |
+
+These endpoints have no authentication. Block `/actuator` from outside traffic before deploying publicly.
+
+Requests are limited per client IP, counted in Redis: 20 link creations and 120 other requests per minute. Over the limit, the API answers `429 Too Many Requests` with a `Retry-After` header. Change the limits with the `app.rate-limit.*` properties. Behind a reverse proxy, set `server.forward-headers-strategy=native` so clients aren't all counted as the proxy.
+
+---
+
 ## Roadmap & Future Improvements
 
 While the core functionality and caching layers are complete, the following features are planned for future iterations:
 
 * **Advanced Features:** Support for custom aliases (e.g., `localhost:8080/my-custom-link`) and expiration dates.
-* **Rate Limiting:** Implement rate limiting to prevent abuse, bot spam, or DDoS attacks on the link creation endpoint.
 * **User Authentication:** Add Spring Security with **JWT (JSON Web Tokens)** so users can create accounts, manage their custom links, and view their personal analytics dashboards.
 * **User Dashboard:** Build a responsive frontend using **React.js** or **Next.js** and **Tailwind CSS**.
 * **Cloud Deployment:** Migrate from local Docker to **AWS**.
