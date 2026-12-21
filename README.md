@@ -48,6 +48,11 @@ flowchart TD
 * Docker and Docker Compose installed
 
 ### 1. Start the Infrastructure
+Copy the example settings and choose your own database password:
+```bash
+cp .env.example .env
+```
+
 Run the following command to start the PostgreSQL database and Redis cache:
 ```bash
 docker compose up -d

@@ -12,6 +12,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import java.time.LocalDateTime;
 import java.util.Optional;
@@ -43,6 +44,7 @@ class ShortUrlServiceTest {
     @Test
     void createSavesTheLinkAndReturnsItsShortUrl() {
         when(shortCodeGenerator.generateShortCode()).thenReturn(CODE);
+        ReflectionTestUtils.setField(service, "baseUrl", "https://sho.rt/");
 
         CreateShortUrlResponse response = service.createShortUrl(TARGET);
 
@@ -54,7 +56,7 @@ class ShortUrlServiceTest {
         assertNotNull(saved.getValue().getCreatedAt());
         assertNull(saved.getValue().getExpiresAt());
         assertEquals(CODE, response.getShortCode());
-        assertEquals("http://localhost:8080/" + CODE, response.getShortUrl());
+        assertEquals("https://sho.rt/" + CODE, response.getShortUrl());
     }
 
     @Test

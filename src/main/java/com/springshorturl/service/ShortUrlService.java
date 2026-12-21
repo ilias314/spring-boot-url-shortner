@@ -5,6 +5,7 @@ import com.springshorturl.entity.ShortUrl;
 import com.springshorturl.repository.ShortUrlRepository;
 import com.springshorturl.util.ShortCodeGenerator;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import com.springshorturl.dto.GetShortUrlMetadataResponse;
@@ -23,6 +24,10 @@ public class ShortUrlService {
     @Autowired
     private ShortCodeGenerator shortCodeGenerator;
 
+    // Public address of this backend, the start of every short URL
+    @Value("${app.base-url}")
+    private String baseUrl;
+
     public CreateShortUrlResponse createShortUrl(String originalUrl) {
         String shortCode = shortCodeGenerator.generateShortCode();
         ShortUrl entity = new ShortUrl();
@@ -30,7 +35,7 @@ public class ShortUrlService {
         entity.setShortCode(shortCode);
         entity.setCreatedAt(LocalDateTime.now());
         repository.save(entity);
-        String shortUrl = "http://localhost:8080/" + shortCode;
+        String shortUrl = baseUrl.replaceAll("/+$", "") + "/" + shortCode;
         return new CreateShortUrlResponse(shortCode, shortUrl);
     }
     public Optional<GetShortUrlMetadataResponse> getShortUrlMetadata(String shortCode) {
