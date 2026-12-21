@@ -9,7 +9,7 @@ export function NotFoundPage() {
       <StatePanel
         title="Page not found"
         action={
-          <Link to="/" className="button">
+          <Link to="/" className="action">
             Back to your links
           </Link>
         }

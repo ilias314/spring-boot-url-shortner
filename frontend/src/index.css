@@ -2,20 +2,21 @@
 
 @layer base {
   body {
-    @apply bg-white text-gray-900;
+    @apply bg-white text-neutral-900;
   }
   a,
   button,
   input {
-    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700;
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700;
   }
 }
 
 @layer components {
-  .button {
-    @apply inline-block cursor-pointer rounded border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-100 disabled:cursor-default disabled:opacity-50 disabled:hover:bg-transparent;
+  /* Secondary actions look like links, so the one solid button stands out */
+  .action {
+    @apply cursor-pointer py-1 text-sm underline decoration-neutral-400 underline-offset-4 hover:decoration-neutral-900 disabled:cursor-default disabled:opacity-50;
   }
   .button-primary {
-    @apply cursor-pointer rounded bg-blue-700 px-4 py-2 text-white hover:bg-blue-800 disabled:cursor-default disabled:opacity-50;
+    @apply cursor-pointer bg-emerald-800 px-5 py-2 font-semibold text-white hover:bg-emerald-900 disabled:cursor-default disabled:opacity-50;
   }
 }

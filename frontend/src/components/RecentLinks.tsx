@@ -11,41 +11,41 @@ export function RecentLinks() {
   return (
     <section aria-labelledby="recent-heading" className="space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-        <h2 id="recent-heading" className="text-lg font-semibold">
+        <h2 id="recent-heading" className="font-bold">
           My links
         </h2>
-        <p className="text-gray-500 text-xs">Saved in this browser only</p>
+        <p className="text-xs text-neutral-500">Saved in this browser only</p>
       </div>
 
       {links.length === 0 ? (
-        <StatePanel title="No links yet">Links you create will appear here.</StatePanel>
+        <StatePanel title="No links yet">Links you create appear here.</StatePanel>
       ) : (
-        <ul className="divide-y divide-gray-200 rounded border border-gray-200">
+        <ul className="divide-y divide-neutral-200 border-y border-neutral-200">
           {links.map((link) => (
-            <li key={link.shortCode} className="flex flex-col gap-2 p-3 sm:flex-row sm:items-center">
-              <div className="min-w-0 flex-1">
-                <ExternalLink
-                  url={link.shortUrl}
-                  className="block text-blue-700 truncate font-medium hover:underline"
-                />
-                <ExternalLink
-                  url={link.originalUrl}
-                  className="block truncate text-sm text-gray-600 hover:underline"
-                />
-                <p className="text-gray-500 text-xs">{formatDate(link.createdAt)}</p>
-              </div>
-              <div className="flex items-center gap-2">
+            <li key={link.shortCode} className="py-3">
+              <ExternalLink
+                url={link.shortUrl}
+                className="block truncate font-mono font-bold text-emerald-800 hover:underline"
+              />
+              <ExternalLink
+                url={link.originalUrl}
+                className="block truncate text-sm text-neutral-600 hover:underline"
+              />
+              <div className="mt-1 flex flex-wrap items-center gap-x-4">
+                <span className="mr-auto text-xs text-neutral-500">
+                  {formatDate(link.createdAt)}
+                </span>
                 <CopyButton value={link.shortUrl} compact />
                 <Link
                   to={`/links/${link.shortCode}`}
-                  className="button"
+                  className="action"
                   aria-label={`Stats for ${link.shortCode}`}
                 >
                   Stats
                 </Link>
                 <button
                   type="button"
-                  className="button"
+                  className="action"
                   aria-label={`Remove ${link.shortCode} from this browser`}
                   title="Remove from this browser. The link keeps working."
                   onClick={() => removeFromHistory(link.shortCode)}

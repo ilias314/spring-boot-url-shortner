@@ -22,7 +22,7 @@ export function CopyButton({ value, compact = false }: { value: string; compact?
     <>
       <button
         type="button"
-        className="button"
+        className="action"
         aria-label={compact ? `Copy ${value}` : undefined}
         onClick={copy}
       >

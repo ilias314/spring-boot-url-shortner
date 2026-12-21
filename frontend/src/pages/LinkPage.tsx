@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { ApiError } from '@/api/client'
 import { getLink } from '@/api/links'
@@ -24,7 +25,7 @@ export function LinkPage() {
   const link = notFound ? undefined : query.data
 
   const retry = (
-    <button type="button" className="button" disabled={secondsLeft > 0} onClick={() => query.refetch()}>
+    <button type="button" className="action" disabled={secondsLeft > 0} onClick={() => query.refetch()}>
       {secondsLeft > 0 ? `Try again in ${secondsLeft} s` : 'Try again'}
     </button>
   )
@@ -32,10 +33,10 @@ export function LinkPage() {
   return (
     <div className="space-y-6">
       <title>{`Stats for ${shortCode}`}</title>
-      <Link to="/" className="text-sm text-blue-700 hover:underline">
-        ← Back
+      <Link to="/" className="action">
+        Back to all links
       </Link>
-      <h1 className="text-2xl font-bold">Link stats</h1>
+      <h1 className="font-mono text-2xl font-bold break-all">/{shortCode}</h1>
 
       {query.isPending && <p role="status">Loading stats…</p>}
 
@@ -60,57 +61,56 @@ export function LinkPage() {
 
       {link && (
         <>
-          <div className="rounded border border-gray-200 p-4">
-              <dl className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <dt className="text-gray-600">Total clicks</dt>
-                  <dd data-testid="click-count" className="text-3xl font-bold">
-                    {link.clickCount.toLocaleString()}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-gray-600">Created</dt>
-                  <dd className="mt-1">{formatDate(link.createdAt)}</dd>
-                </div>
-                {link.expiresAt && (
-                  <div>
-                    <dt className="text-gray-600">
-                      {parseApiDate(link.expiresAt).getTime() < query.dataUpdatedAt ? 'Expired' : 'Expires'}
-                    </dt>
-                    <dd className="mt-1">{formatDate(link.expiresAt)}</dd>
-                  </div>
-                )}
-                <div className="sm:col-span-2">
-                  <dt className="text-gray-600">Short link</dt>
-                  <dd className="mt-1 flex flex-wrap items-center gap-2">
-                    <ExternalLink url={shortUrl} className="break-all text-blue-700 hover:underline" />
-                    <CopyButton value={shortUrl} compact />
-                  </dd>
-                </div>
-                <div className="sm:col-span-2">
-                  <dt className="text-gray-600">Destination</dt>
-                  <dd className="mt-1">
-                    <ExternalLink url={link.originalUrl} className="break-all hover:underline" />
-                  </dd>
-                </div>
-              </dl>
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-gray-600 max-w-md text-xs">
-              Every visit counts, including bots, link previews and your own. Anyone who has the code
-              can see these stats.
-            </p>
-            <button
-              type="button"
-              className="button"
-              disabled={query.isFetching || secondsLeft > 0}
-              onClick={() => query.refetch()}
-            >
-              Refresh
-            </button>
-          </div>
+          <p>
+            <span data-testid="click-count" className="text-6xl font-bold tabular-nums">
+              {link.clickCount.toLocaleString()}
+            </span>{' '}
+            <span className="text-neutral-600">{link.clickCount === 1 ? 'click' : 'clicks'}</span>
+          </p>
+          <dl className="divide-y divide-neutral-200 border-y border-neutral-200">
+            <Row term="Short link">
+              <ExternalLink url={shortUrl} className="mr-4 break-all text-emerald-800 underline" />
+              <CopyButton value={shortUrl} compact />
+            </Row>
+            <Row term="Goes to">
+              <ExternalLink url={link.originalUrl} className="break-all hover:underline" />
+            </Row>
+            <Row term="Created">{formatDate(link.createdAt)}</Row>
+            {link.expiresAt && (
+              <Row
+                term={
+                  parseApiDate(link.expiresAt).getTime() < query.dataUpdatedAt
+                    ? 'Expired'
+                    : 'Expires'
+                }
+              >
+                {formatDate(link.expiresAt)}
+              </Row>
+            )}
+          </dl>
+          <button
+            type="button"
+            className="action"
+            disabled={query.isFetching || secondsLeft > 0}
+            onClick={() => query.refetch()}
+          >
+            Refresh
+          </button>
+          <p className="text-xs text-neutral-500">
+            Bots, link previews and your own visits count as clicks. Anyone with the code can see
+            this page.
+          </p>
         </>
       )}
+    </div>
+  )
+}
+
+function Row({ term, children }: { term: string; children: ReactNode }) {
+  return (
+    <div className="gap-4 py-3 sm:flex">
+      <dt className="w-28 shrink-0 text-sm text-neutral-500">{term}</dt>
+      <dd className="min-w-0">{children}</dd>
     </div>
   )
 }

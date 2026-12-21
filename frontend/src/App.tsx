@@ -21,23 +21,26 @@ export function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <header className="border-b border-gray-200">
-        <div className="mx-auto max-w-xl px-4 py-3">
-          <Link to="/" className="font-bold">
-            URL Shortener
+      <div className="mx-auto max-w-2xl px-5">
+        <header className="flex items-baseline justify-between border-b-2 border-neutral-900 py-4">
+          <Link to="/" className="font-mono font-bold">
+            url-shortener
           </Link>
-        </div>
-      </header>
-      <main className="mx-auto max-w-xl px-4 py-8">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/links/:shortCode" element={<LinkPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </main>
-      <footer className="mx-auto max-w-xl px-4 pb-6 text-xs text-gray-500">
-        A student project built with Spring Boot and React.
-      </footer>
+          <a href="https://github.com/ilias314/spring-boot-url-shortner" className="action">
+            Source code
+          </a>
+        </header>
+        <main className="py-10">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/links/:shortCode" element={<LinkPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </main>
+        <footer className="border-t border-neutral-200 py-4 text-xs text-neutral-500">
+          Student project. React frontend, Spring Boot API, PostgreSQL and Redis.
+        </footer>
+      </div>
     </QueryClientProvider>
   )
 }

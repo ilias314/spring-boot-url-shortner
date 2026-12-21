@@ -42,7 +42,7 @@ export function UrlForm({ onCreated }: { onCreated: (link: HistoryEntry) => void
         if (secondsLeft === 0) mutation.mutate(url)
       })}
     >
-      <label htmlFor="url" className="text-sm font-medium">
+      <label htmlFor="url" className="text-sm font-semibold">
         Long URL
       </label>
       <div className="mt-1.5 flex flex-col gap-2 sm:flex-row">
@@ -52,7 +52,7 @@ export function UrlForm({ onCreated }: { onCreated: (link: HistoryEntry) => void
           inputMode="url"
           autoComplete="off"
           placeholder="https://example.com/a/very/long/address"
-          className="w-full min-w-0 rounded border border-gray-300 px-3 py-2 aria-invalid:border-red-600"
+          className="w-full min-w-0 border-2 border-neutral-900 px-3 py-2 aria-invalid:border-red-600"
           aria-invalid={errors.url ? true : undefined}
           aria-describedby={errors.url ? 'url-error' : undefined}
           {...register('url')}
@@ -68,7 +68,7 @@ export function UrlForm({ onCreated }: { onCreated: (link: HistoryEntry) => void
         </p>
       )}
       {slow && (
-        <p role="status" className="mt-2 text-gray-600 text-sm">
+        <p role="status" className="mt-2 text-neutral-600 text-sm">
           Still working. The server may be waking up, which can take a minute.
         </p>
       )}
