@@ -1,0 +1,4 @@
+# Allow only what the build needs, so .env and local files never reach the image
+*
+!pom.xml
+!src
